@@ -44,7 +44,7 @@ function tagesplan(aktivitaeten, heute) {
     const ss = {5: '3 × 8', 6: '3 × 8', 8: '3 × 10', 9: '3 × 10', 10: '3 × 12', 11: '3 × 12', 13: '3 × 15', 14: '2 × 20', 15: '3 × 20'};
     const aufbau = {17: 'Schwelle 4 × 8 min auf 95–100 % FTP, 4 min locker dazwischen', 18: 'Berg 4 × 8 min auf 85–90 % FTP mit Kadenz 60–70, 4 min locker', 19: 'Schwelle 5 × 8 min auf 95–100 % FTP, 4 min locker', 20: 'Berg 5 × 8 min auf 85–90 % FTP mit Kadenz 60–70, 4 min locker'};
     const renn = {22: '2 × 20', 23: '2 × 25', 24: '2 × 30', 26: '3 × 20', 27: '2 × 15'};
-    const lauf = {9: '5 × 3 min in Zone 4 (Puls 162–175), 2 min Trab', 10: '5 × 3 min in Zone 4 (Puls 162–175), 2 min Trab', 11: '5 × 3 min in Zone 4 (Puls 162–175), 2 min Trab', 13: '6 × 3 min in Zone 4 (Puls 162–175), 2 min Trab', 14: '5 × 4 min in Zone 4 (Puls 162–175), 2 min Trab', 15: '6 × 4 min in Zone 4 (Puls 162–175), 2 min Trab', 17: '2 × 10 min Tempo (Zone 3, Puls 146–161), 3 min Trab', 18: '2 × 12 min Tempo (Zone 3, Puls 146–161), 3 min Trab', 19: '2 × 15 min Tempo (Zone 3, Puls 146–161), 3 min Trab', 20: '6 × 4 min in Zone 4 (Puls 162–175), 2 min Trab', 22: '2 × 15 min Renntempo, 3 min Trab', 23: '3 × 12 min Renntempo, 2 min Trab', 24: '2 × 20 min Renntempo, 3 min Trab', 26: '2 × 15 min Renntempo, 3 min Trab', 27: '3 × 5 min Renntempo, 2 min Trab'};
+    const lauf = {9: '5 × 3 min in Zone 4 (Puls 166–176), 2 min Trab', 10: '5 × 3 min in Zone 4 (Puls 166–176), 2 min Trab', 11: '5 × 3 min in Zone 4 (Puls 166–176), 2 min Trab', 13: '6 × 3 min in Zone 4 (Puls 166–176), 2 min Trab', 14: '5 × 4 min in Zone 4 (Puls 166–176), 2 min Trab', 15: '6 × 4 min in Zone 4 (Puls 166–176), 2 min Trab', 17: '2 × 10 min Tempo (Zone 3, Puls 157–165), 3 min Trab', 18: '2 × 12 min Tempo (Zone 3, Puls 157–165), 3 min Trab', 19: '2 × 15 min Tempo (Zone 3, Puls 157–165), 3 min Trab', 20: '6 × 4 min in Zone 4 (Puls 166–176), 2 min Trab', 22: '2 × 15 min Renntempo, 3 min Trab', 23: '3 × 12 min Renntempo, 2 min Trab', 24: '2 × 20 min Renntempo, 3 min Trab', 26: '2 × 15 min Renntempo, 3 min Trab', 27: '3 × 5 min Renntempo, 2 min Trab'};
     if (t === 0) return !tfMoSchwimm(w) ? 'Locker dehnen oder Mobility, früh schlafen.' : g === 'Grundlage 1' ? '200 m ein · 8 × 50 m Technik (Abschlag, Faust, Dreierzug) · 4 × 200 m locker, 20 s Pause · 100 m aus — ca. 1.500 m. Schwimmen ist laut deinen Daten die größte Baustelle (seit 2023 kaum geschwommen), deshalb zweimal pro Woche.' : '300 m ein · 6 × 50 m Technik · 3 × 400 m Zone 2, 30 s Pause · 200 m aus — ca. 2.000 m';
     if (t === 1) {
       if (test) return '400 m ein · 400 m Vollgas · 5 min Pause · 200 m Vollgas · 200 m aus. CSS pro 100 m = (Zeit 400 m − Zeit 200 m) ÷ 2.';
@@ -63,17 +63,17 @@ function tagesplan(aktivitaeten, heute) {
     }
     if (t === 3) {
       if (test) return '15 min einlaufen · 30 min so schnell wie gleichmäßig möglich · Durchschnittspuls der letzten 20 min = Schwellenpuls · 10 min aus';
-      if (erholung) return '40 min Zone 2, Puls unter 145.';
+      if (erholung) return '40 min Zone 2, Puls unter 155.';
       const kraft = ' · danach 15 min Kraft ohne Geräte: ' + (i >= 22 ? '1 Runde' : '2 Runden') + ' à ' + (i >= 9 ? '8 Bulgarische Split Squats pro Bein (hinterer Fuß auf Stuhl oder Sofa)' : '12 Kniebeugen') + ', 10 Ausfallschritte pro Bein, 15 × Wadenheben einbeinig auf einer Treppenstufe, 45 s Unterarmstütz, ' + (i >= 9 ? '12 einbeinige Glute Bridges pro Bein' : '15 Glute Bridges');
       if (lauf[i]) return '15 min einlaufen · ' + lauf[i] + ' · 10 min auslaufen' + kraft;
-      return '40–45 min Zone 2 (Puls unter 145) · am Ende 6 × 20 s Steigerungen, 60 s gehen' + kraft;
+      return '40–45 min Zone 2 (Puls unter 155) · am Ende 6 × 20 s Steigerungen, 60 s gehen' + kraft;
     }
     if (t === 4) return i >= 17 ? 'Erholung vor dem langen Wochenende. Optional, nur wenn du dich frisch fühlst: 30 min ganz locker schwimmen.' : 'Erholung vor dem langen Wochenende. Optional 15 min Mobility oder Dehnen.';
     if (t === 5) {
       const zusatz = g === 'Spezifisch' ? ' · darin 2 × 30 min auf 75–78 % FTP' : g === 'Aufbau' ? ' · wellige Strecke oder Zwift-Bergroute, Anstiege bis 85 % FTP' : '';
       return 'Zone 2 (60–70 % FTP), Kadenz 85–95 · alle 20 min trinken, alle 45 min essen' + zusatz + (koppel[i] ? ' · Koppellauf direkt danach: erste 5 min ruhig, dann Renntempo' : '') + (i >= 9 ? ' · ab 2 h 1 Flasche Sportgetränk pro Stunde' : '');
     }
-    if (t === 6) return 'Zone 2: Puls unter 145 – steigt er drüber, langsamer oder 1 min gehen' + (g === 'Spezifisch' ? ' · letzte 15 min im Renntempo' : '') + ((w.lauf_ziel_min || 0) >= 75 ? ' · ab 75 min Wasser oder Gel mitnehmen' : '');
+    if (t === 6) return 'Zone 2: Puls unter 155 – steigt er drüber, langsamer oder 1 min gehen' + (g === 'Spezifisch' ? ' · letzte 15 min im Renntempo' : '') + ((w.lauf_ziel_min || 0) >= 75 ? ' · ab 75 min Wasser oder Gel mitnehmen' : '');
     return '';
   };
   const rows = [];
